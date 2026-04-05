@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="./design/style.css" />
+    <title>Frontend Mentor | Article preview component</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      .attribution {
+        font-size: 11px;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="image">
+        <img src="./images/drawers.jpg" alt="photo" />
+      </div>
+      <div class="information">
+        <h1>
+          Shift the overall look and feel by adding these wonderful touches to
+          furniture in your home
+        </h1>
+        <p>
+          Ever been in a room and felt like something was missing? Perhaps it
+          felt slightly bare and uninviting. I’ve got some simple tips to help
+          you make any room feel complete.
+        </p>
+        <div class="contact">
+          <!-- author -->
+          <div class="author">
+            <img
+              src="./images/avatar-michelle.jpg"
+              alt="Michelle Appleton avatar"
+            />
+            <div class="identity">
+              <p class="name">Michelle Appleton</p>
+              <p class="date">28 Jun 2020</p>
+            </div>
+          </div>
+          <!-- Mobile active -->
+          <div class="share-bar">
+            <p>SHARE</p>
+            <img src="./images/icon-facebook.svg" alt="facebook" />
+            <img src="./images/icon-twitter.svg" alt="twitter" />
+            <img src="./images/icon-pinterest.svg" alt="pinterest" />
+          </div>
+          <!-- Share Button-->
+          <button class="share-btn" aria-label="Share this article">
+            <img src="./images/icon-share.svg" alt="share icon" />
+
+            <!-- Desktop popup -->
+            <div class="share-popup" role="tooltip">
+              <p>SHARE</p>
+              <img src="./images/icon-facebook.svg" alt="facebook" />
+              <img src="./images/icon-twitter.svg" alt="twitter" />
+              <img src="./images/icon-pinterest.svg" alt="pinterest" />
+            </div>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const btn = document.querySelector(".share-btn");
+      const contact = document.querySelector(".contact");
+
+      btn.addEventListener("click", () => {
+        contact.classList.toggle("active");
+        btn.classList.toggle("active");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".contact")) {
+          contact.classList.remove("active");
+          btn.classList.remove("active");
+        }
+      });
+    </script>
+  </body>
+</html>

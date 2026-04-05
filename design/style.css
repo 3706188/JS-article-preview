@@ -1,0 +1,302 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Manrope", sans-serif;
+}
+
+:root {
+  --Very-Dark-Blue: hsl(217, 19%, 35%);
+  --Dark-Blue: hsl(214, 17%, 51%);
+  --Blue: hsl(212, 23%, 69%);
+  --Light-Blue: hsl(210, 46%, 95%);
+  --base-size: 13px;
+}
+
+body {
+  background-color: var(--Light-Blue);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 16px;
+}
+
+main {
+  background-color: white;
+  width: min(90vw, 730px);
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  border-radius: 20px;
+  overflow: visible; /* allow a share popup to escape card bounds */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.image {
+  flex: 0 0 38%; /* smaller image area, larger info area */
+  min-width: 200px;
+}
+
+.image img {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px 0 0 20px;
+  object-fit: cover;
+  display: block;
+}
+
+.information {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 36px 40px;
+  gap: 16px;
+  flex: 1;
+}
+
+h1 {
+  color: var(--Very-Dark-Blue);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+p {
+  color: var(--Dark-Blue);
+  font-size: var(--base-size);
+  line-height: 1.7;
+}
+
+.contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  position: relative;/
+  margin-top: 4px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.author img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  color: var(--Very-Dark-Blue);
+  font-weight: 700;
+}
+
+.date {
+  color: var(--Blue);
+}
+/* =============================================
+   MOBILE SHARE BAR（none display）
+   ============================================= */
+.share-bar {
+  display: none;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--Very-Dark-Blue);
+}
+.share-bar p {
+  color: var(--Blue);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin: 0;
+}
+.share-bar img {
+  width: 20px;
+  height: 20px;
+}
+
+/* =============================================
+   SHARE BUTTON
+   ============================================= */
+.share-btn {
+  position: relative;
+  background-color: var(--Light-Blue);
+  border-radius: 50%;
+  border: none;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+  z-index: 10;
+}
+
+.share-btn img {
+  width: 15px;
+  height: 15px;
+  transition: filter 0.2s ease;
+}
+
+.share-btn.active,
+.share-btn:hover {
+  background-color: var(--Dark-Blue);
+}
+
+.share-btn.active img,
+.share-btn:hover img {
+  filter: brightness(0) saturate(100%) invert(100%);
+}
+/* =============================================
+   DESKTOP SHARE POPUP
+   ============================================= */
+.share-popup {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16px 28px;
+  white-space: nowrap;
+  background-color: var(--Very-Dark-Blue);
+  color: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+.share-popup::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 10px solid transparent;
+  border-color: var(--Very-Dark-Blue) transparent transparent transparent;
+}
+.share-popup p {
+  color: var(--Blue);
+  margin: 0;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.share-popup img {
+  width: 20px;
+  height: 20px;
+}
+.share-btn:hover .share-popup,
+.share-btn.active .share-popup {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -6px);
+}
+
+.share-btn img {
+  width: 16px;
+  height: 16px;
+}
+.share-btn:hover {
+  background-color: var(--Dark-Blue);
+}
+.share-gtn:hover img {
+  filter: brightness(0) saturate(100%) invert(100%);
+}
+/* =============================================
+   MOBILE（≤ 768px）
+   ============================================= */
+
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+    width: min(95vw, 400px);
+    overflow: hidden;
+  }
+
+  .image {
+    width: 100%;
+    flex: none;
+    height: 220px;
+  }
+  .image img {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px 20px 0 0;
+  }
+  .information {
+    padding: 28px 32px;
+    gap: 14px;
+    position: relative;
+    padding-bottom: 88px;
+  }
+
+  h1 {
+    font-size: 1.05rem;
+  }
+  /* =============================================
+     MOBILE：Contact
+     ============================================= */
+  .contact {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 32px; /* 自己控制內邊距 */
+    background-color: white;
+    transition: background-color 0.2s ease;
+  }
+  /* =============================================
+     DESKTOP POPUP：display none
+     ============================================= */
+  .share-popup {
+    display: none;
+  }
+
+  .contact.active {
+    background-color: var(--Very-Dark-Blue);
+    border-radius: 0 0 20px 20px;
+  }
+
+  /* Active 時隱藏作者資訊 */
+  .contact.active .author {
+    display: none;
+  }
+
+  /* Active 時顯示 share 圖示列 */
+  .contact.active .share-bar {
+    display: flex;
+  }
+
+  /* Active 時的按鈕樣式（靠右） */
+  .contact.active .share-btn {
+    background-color: var(--Dark-Blue);
+    flex-shrink: 0;
+  }
+
+  .contact.active .share-btn img {
+    filter: brightness(0) saturate(100%) invert(100%);
+  }
+}
